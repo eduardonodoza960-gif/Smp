@@ -1,0 +1,19 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair o zip
+        run: unzip -o SMPCraft.zip -d projeto
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compilar
+        run: mvn -B -f projeto/pom.xml package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SMPCraft
+          path: projeto/target/SMPCraft.jar
